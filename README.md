@@ -24,10 +24,10 @@ try:
     
     # Initialize Gmail service
     email_service = authenticate_gmail()
-    print("✅ Gmail service initialized successfully!")
+    print("Gmail service initialized successfully!")
     
 except Exception as e:
-    print(f"❌ Error importing functions: {e}")
+    print(f"Error importing functions: {e}")
     # Create dummy functions to prevent crashes
     def authenticate_gmail(): return None
     def list_emails(service): return []
@@ -155,9 +155,9 @@ def upload_drive_route():
 @app.route('/ask-agent', methods=['POST'])
 def ask_agent_route():
     try:
-        print("📝 Ask Agent route called")  # Debug log
+        print("Ask Agent route called")  # Debug log
         data = request.get_json()
-        print(f"📝 Received data: {data}")  # Debug log
+        print(f"Received data: {data}")  # Debug log
         
         if not data or 'prompt' not in data:
             return jsonify({'error': 'Prompt is required'}), 400
@@ -166,13 +166,13 @@ def ask_agent_route():
         if not prompt.strip():
             return jsonify({'error': 'Prompt cannot be empty'}), 400
             
-        print(f"📝 Processing prompt: {prompt[:50]}...")  # Debug log
+        print(f"Processing prompt: {prompt[:50]}...")  # Debug log
         response = ask_agent(prompt)
-        print(f"📝 Generated response: {response[:50]}...")  # Debug log
+        print(f"Generated response: {response[:50]}...")  # Debug log
         
         return jsonify({'response': response})
     except Exception as e:
-        print(f"❌ Error in ask_agent_route: {e}")  # Debug log
+        print(f"Error in ask_agent_route: {e}")  # Debug log
         traceback.print_exc()  # Print full traceback
         return jsonify({'error': f'Error asking agent: {str(e)}'}), 500
 
